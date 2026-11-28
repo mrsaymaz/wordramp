@@ -278,6 +278,9 @@
   function currentRow(s){return s.task?.rows[s.task.rowIndex]||null;}
   function learningKey(t){return t.learningKey||(t.kind==='repair'?'sentence:'+(t.sourceId||t.id):t.type==='grammar'?'grammar:'+(t.sourceId||t.id):'word:'+t.answer.toLowerCase());}
   function recordAnswer(s,key,firstTry,answer){
+    // Fair play (fair-play.js): a question that was on screen while the player left the game, or while the page
+    // was translated, can still be answered right, but not first try.
+    if(firstTry&&typeof window!=='undefined'&&window.FairPlay&&window.FairPlay.taint(s.task?s.task.id:key))firstTry=false;
     s.answerEvents.push({key,firstTry,answer});
     if(!firstTry){s.streak=0;return;}
     s.streak++;s.bestStreak=Math.max(s.bestStreak,s.streak);s.fuel=Math.min(100,s.fuel+10);

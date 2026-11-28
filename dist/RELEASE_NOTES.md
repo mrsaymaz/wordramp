@@ -1,3 +1,15 @@
+# v0.30.2 · Fair play
+
+- Answers can't be looked up in a translator: text can't be selected, copied
+  or opened in a long-press or right-click menu (Copy / Look Up / Translate).
+- If a translator changes the page anyway (Google or Microsoft traces, a new
+  page language, or rewritten text), a lock screen in English and Turkish
+  covers the game and the race pauses until the original English is back.
+- A road question that was on screen while the driver left the game for 2 s or
+  more (another app, such as a translator), or while the page was translated,
+  can still be answered, but not first try: no fuel bonus, and it does not
+  count toward unit mastery's first-try accuracy.
+
 # v0.30.1 · Older phones
 
 - iPhones on iOS 15.0-15.3 and Android phones with Chrome 85-91 can play: a few
