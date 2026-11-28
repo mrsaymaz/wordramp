@@ -12,7 +12,9 @@ await access(join(root,'app.js'));
 await rm(output,{recursive:true,force:true});
 await mkdir(output,{recursive:true});
 await cp(assets,output,{recursive:true});
-await build({absWorkingDir:root,entryPoints:['app.js'],bundle:true,format:'iife',minify:true,outfile:'dist/game.bundle.js',logLevel:'info'});
+await build({absWorkingDir:root,entryPoints:['app.js'],bundle:true,format:'iife',minify:true,
+  // Older phones: lower any newer syntax so iOS 15 Safari and Chrome 89 can run the bundle.
+  target:['es2020','safari15','chrome89'],outfile:'dist/game.bundle.js',logLevel:'info'});
 
 // Missing HTML, styles or language banks should fail the build, rather than
 // leaving an apparently successful deployment with a blank game.

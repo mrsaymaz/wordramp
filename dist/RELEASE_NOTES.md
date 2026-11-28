@@ -1,3 +1,13 @@
+# v0.30.1 · Older phones
+
+- iPhones on iOS 15.0-15.3 and Android phones with Chrome 85-91 can play: a few
+  lines at the top of the page add the newer JavaScript functions the game uses
+  (`.at()`, `findLast()`, `Object.hasOwn()`) when the browser lacks them. Newer
+  browsers skip it.
+- The build now names the oldest browsers it supports (`es2020`, Safari 15,
+  Chrome 89), so newer JavaScript syntax added later is rewritten for them
+  instead of reaching students' phones as is.
+
 # v0.30.0 · Learning log
 
 What students get wrong at home, for lessons in class
