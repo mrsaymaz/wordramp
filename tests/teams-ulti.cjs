@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const {TEAMS,newIdentity,ultiWinStatus,retireLocalUlti,ULTI_MIN_STARS,ULTI_MIN_RELAXED_ACCURACY}=require('./ulti-compiled.cjs');
+const {TEAMS,newIdentity,ultiWinStatus,retireLocalUlti,ULTI_MIN_RELAXED_ACCURACY,ULTI_MIN_CHALLENGE_ACCURACY}=require('./ulti-compiled.cjs');
 const U=require('./ulti-compiled.cjs');
 const {normaliseProgress,resolvedLook,arenaUnlocked}=require('./progression-compiled.cjs');
 const saved={difficulty:'standard',progress:{'g5u1:standard':[2,0,1],'g5u1:challenge':[1,3,0],'g5u2:relaxed':[3,0,0]},fuel:73,look:{paint:'ruby',badge:2,trail:true},mastery:{g5u1:{tier:3}}};
@@ -9,7 +9,7 @@ for(const team of TEAMS){saved.teamId=team.id;assert.equal(resolvedLook(saved).c
 // Browser-only team points are retired: no local points, caps or export remain.
 for(const gone of ['ULTI_POINTS','ULTI_DAILY_CAP','ultiPointsFor','ultiSnapshot','awardUltiWin','exportUlti','ultiWinOutcome','normaliseUlti'])assert(!(gone in U),gone+' is retired');
 // Which wins the game claims from the English League.
-assert.equal(ULTI_MIN_STARS,2);assert.equal(ULTI_MIN_RELAXED_ACCURACY,.6);
+assert.equal(ULTI_MIN_RELAXED_ACCURACY,.55);assert.equal(ULTI_MIN_CHALLENGE_ACCURACY,.65);
 const tasks=n=>Array.from({length:n},(_,i)=>({id:i}));
 const race={status:'finished',teamId:'slytherin',runId:'run-one',unit:{id:'g5u1',grade:5},difficulty:'relaxed',arena:{id:'boulevard'},arenaIndex:0,tasks:tasks(12),correct:12};
 assert.equal(ultiWinStatus(race,1,3),'qualified');
@@ -18,11 +18,13 @@ for(const place of [2,3,null])assert.equal(ultiWinStatus(race,place,3),'none');
 const relaxed=(correct,n)=>({...race,tasks:tasks(n),correct});
 assert.equal(ultiWinStatus(relaxed(8,12),1,1),'qualified','Relaxed: 8 of 12 (67%) qualifies at 1 star');
 assert.equal(ultiWinStatus(relaxed(10,16),1,1),'qualified','Relaxed: 10 of 16 (62.5%)');
-assert.equal(ultiWinStatus(relaxed(9,15),1,1),'qualified','Relaxed: exactly 60%');
-assert.equal(ultiWinStatus(relaxed(7,12),1,1),'accuracy','Relaxed: 7 of 12 (58%) does not');
-assert.equal(ultiWinStatus({...relaxed(8,12),difficulty:'challenge'},1,1),'accuracy','Challenge: 1 star is not enough');
-assert.equal(ultiWinStatus({...relaxed(9,12),difficulty:'challenge'},1,2),'qualified','Challenge: 2 stars');
-assert.equal(ultiWinStatus({...relaxed(9,12),difficulty:'standard'},1,2),'qualified','Former Standard counts as Challenge');
+assert.equal(ultiWinStatus(relaxed(11,20),1,1),'qualified','Relaxed: exactly 55%');
+assert.equal(ultiWinStatus(relaxed(7,12),1,1),'qualified','Relaxed: 7 of 12 (58%) now counts');
+assert.equal(ultiWinStatus(relaxed(6,12),1,1),'accuracy','Relaxed: 6 of 12 (50%) does not');
+assert.equal(ultiWinStatus({...relaxed(13,20),difficulty:'challenge'},1,1),'qualified','Challenge: exactly 65%, whatever the stars');
+assert.equal(ultiWinStatus({...relaxed(7,12),difficulty:'challenge'},1,2),'accuracy','Challenge: 58% is not enough');
+assert.equal(ultiWinStatus({...relaxed(8,12),difficulty:'standard'},1,1),'qualified','Former Standard counts as Challenge (67%)');
+assert.equal(ultiWinStatus({...race,tasks:[],correct:undefined},1,2),'qualified','Old saves without task data: 2 stars');
 // Old saves: the local ledger is dropped, but its receipts still prove past first places.
 const receipt=(o)=>({schemaVersion:2,sourceGame:'wordshift-rally',eventId:'e-'+o.runId,driverId:'d',teamId:'hufflepuff',points:4,earnedAt:1000,expiresAt:2000,unitId:'g5u1',difficulty:'relaxed',arenaId:'boulevard',...o});
 const old=normaliseProgress({teamId:'hufflepuff',ulti:{schemaVersion:2,driverId:'d',receipts:[receipt({runId:'a'}),receipt({runId:'b',difficulty:'standard',arenaId:'coast'}),receipt({runId:'c',sourceGame:'other',unitId:'g5u2'}),receipt({runId:'d',teamId:'nope',unitId:'g5u3'}),null]}});

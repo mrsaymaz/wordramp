@@ -19,8 +19,9 @@ Wordramp was previously named Wordrift and, before that, Wordshift Rally.
   one selected when the race starts; the grade comes from the race's unit.
 - Only a completed arena in **first place** is claimed, and only when enough
   tasks were answered right first time:
-  **Relaxed: at least 60%** (8 of 12, 9 of 14 or 10 of 16 tasks).
-  **Challenge: 2 or more stars**, which means at least 75%.
+  **Relaxed: at least 55%** (7 of 12, 8 of 14 or 9 of 16 tasks).
+  **Challenge: at least 65%** (8 of 12, 10 of 14 or 11 of 16 tasks).
+  This is the same rule in all of Mr. Saymaz's games.
 - Second/third place, wins below that accuracy, unfinished races, breakdowns
   and review laps are never claimed. A first place below the accuracy rule
   says why on the result screen.

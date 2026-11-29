@@ -1,3 +1,10 @@
+# v0.30.3 · One Ulti rule
+
+- A first place sends Ulti points with at least 55% of tasks right first time
+  on Relaxed (was 60%), or 65% on Challenge (was 2 stars, which meant 75%).
+  The same rule now applies in all of Mr. Saymaz's games. The result screen
+  and the League help say the new numbers.
+
 # v0.30.2 · Fair play
 
 - Answers can't be looked up in a translator: text can't be selected, copied

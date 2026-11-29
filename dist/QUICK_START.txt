@@ -386,7 +386,7 @@ Teachers: config.js holds the League address. Set ultiApi to '' for a
 practice-only copy with no League connection.
 
 Which wins count: a first place with enough tasks right first time
-(Relaxed: 60%; Challenge: 2+ stars, 75%). The League decides the points and
+(Relaxed: 55%; Challenge: 65%; the same in all of Mr. Saymaz's games). The League decides the points and
 daily limits. The garage team cards show each team's League points for your
 grade. A first place below that accuracy earns nothing and the result says
 why. Your team is locked for the current run. Ulti points live only in the

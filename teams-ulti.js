@@ -6,9 +6,10 @@ export const TEAMS=Object.freeze([
 ].map(Object.freeze));
 // Ulti points live only in Mr. Saymaz's English League (league.js), which
 // decides the points and limits. This game decides which wins it claims: a
-// first place with 60%+ of tasks right first time on Relaxed, or 2+ stars
-// (75%+) on Challenge.
-export const ULTI_MIN_STARS=2,ULTI_MIN_RELAXED_ACCURACY=.6;
+// first place with 55%+ of tasks right first time on Relaxed, or 65%+ on
+// Challenge (the same rule in all of Mr. Saymaz's games).
+export const ULTI_MIN_RELAXED_ACCURACY=.55,ULTI_MIN_CHALLENGE_ACCURACY=.65,ULTI_MIN_STARS=2;
+export const ultiNeed=difficulty=>difficulty==='challenge'||difficulty==='standard'?ULTI_MIN_CHALLENGE_ACCURACY:ULTI_MIN_RELAXED_ACCURACY;
 // A stale live place or finish timestamp never turns a failure into a win.
 export function isFinishEligible(race){
   if(!race||race.status!=='finished'||race.failureReason||race.breakdown||(race.damage||0)>=3)return false;
@@ -23,10 +24,9 @@ export function newIdentity(prefix='run'){
 // 'none' (no eligible first place: not first, unfinished, review lap, no team).
 export function ultiWinStatus(race,position,stars){
   if(!isFinishEligible(race)||race.reviewLap||position!==1||!teamById(race.teamId)||typeof race.runId!=='string'||!race.runId)return 'none';
-  // First-try accuracy from the race; without task data, 2+ stars implies 75%+.
+  // First-try accuracy from the race; without task data (old saves), 2+ stars implies 75%+, enough for either pace.
   const accuracy=race.tasks?.length&&Number.isFinite(race.correct)?race.correct/race.tasks.length:null;
-  const relaxed=race.difficulty!=='challenge'&&race.difficulty!=='standard';
-  const ok=relaxed&&accuracy!=null?accuracy>=ULTI_MIN_RELAXED_ACCURACY-1e-9:stars>=ULTI_MIN_STARS;
+  const ok=accuracy!=null?accuracy>=ultiNeed(race.difficulty)-1e-9:stars>=ULTI_MIN_STARS;
   return ok?'qualified':'accuracy';
 }
 // Browser-only team points were retired for the League; drop old records.
